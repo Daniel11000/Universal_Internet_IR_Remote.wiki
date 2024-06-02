@@ -72,19 +72,25 @@ których tamte podstrony się odwołują.
 Poniższe diagramy przedstawiają związki między różnymi komponentami w systemie podczas realizowania najważniejszych funkcji.
 <br>
 <br>
-#Tworzenie nowego pilota
+### Tworzenie nowego pilota
 Poniższy diagram przedstawia związki między różnymi komponentami w systemie gdy użytkownik tworzy nowy pilot.
-![Uploading Component_Diagram__Create_new_remote.png…]()
+![Component_Diagram__Create_new_remote](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/15c4ea19-a0d0-4277-b61b-43b8956230de)
+
 <br>
 <br>
-#Dodawnie nowego przycisku
+### Dodawnie nowego przycisku
 Poniższy diagram przedstawia związki między różnymi komponentami w systemie gdy użytkownik dodaje nowy przycisk do pilota.
-![Component_Diagram__Add_button_to_remote](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/e971e41e-0619-4d25-893f-ea0ff1c3c3bf)
+![Component_Diagram__Add_button_to_remote_](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/bcc15456-85f6-4d81-9ffc-b45116fdbdc5)
+
 <br>
 <br>
-#Wysyłanie sygnału IR do urządzenia
+### Wysyłanie sygnału IR do urządzenia
 Poniższy diagram przedstawia związki między różnymi komponentami w systemie gdy użytkownik wysyła sygnał do urządzenia końcowego.
 ![Component_Diagram__Send_IR_Code](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/aa7722bd-f447-4d52-b7f6-e17d9f4b9e97)
+
+<br>
+<br>
+
 
 
 
