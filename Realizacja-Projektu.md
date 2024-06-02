@@ -24,7 +24,7 @@ służącymi do komunikacji z ESP, a podstronami przeznaczonymi dla użytkownika
 ## Aplikacja internetowa
 Aplikacja internetowa składa się z dwóch części. Pierwsza część służy do interakcji z 
 użytkownikiem, druga natomiast do wymiany informacji z ESP i jest niedostępna dla 
-użytkownika. Diagram przedstawiający relacje pomiędzy podstronami aplikacji internetowej znajduje się w rozdziale "_Struktura Aplikacji internetowej_" w zakładce "**Diagramy**". 
+użytkownika. Diagram przedstawiający relacje pomiędzy podstronami aplikacji internetowej znajduje się w rozdziale "_**Struktura Aplikacji internetowej**_" w zakładce "**Diagramy**". 
 Kod aplikacji internetowej znajduje się w repozytorium „_**Aplikacja_Internetowa**_”, a następnie w katalogu „_**public_html**_”.
 
 <br>
@@ -61,30 +61,41 @@ odczytuje strona użytkownika.
 ### Komunikacja w obrębie podstron użytkownika
 Przekazywanie danych między stronami przeznaczonymi dla użytkownika wygląda 
 zupełnie inaczej. Dane przekazywane są jako zmienne w adresie strony. Na przykład po 
-wybraniu na stronie głównej pilota o nazwie „**test**” użytkownik przechodzi do strony za 
+wybraniu na stronie głównej pilota o nazwie **„test”** użytkownik przechodzi do strony za 
 pomocą której można nadać sygnały IR wybranego przycisku z tego pilota.
 <br>
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/4294e1bb-bed9-4b87-86c8-244bb0d0837a)
-**Przekazywanie zmiennych w linku**
+<p align="center">
+<img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/4294e1bb-bed9-4b87-86c8-244bb0d0837a" />
+</p>
+
+**<p align="center"> Przekazywanie zmiennych w linku </p>**
 
 <br>
-Powyższy rysunek przedstawia jak wygląda adres, w którym przekazano dane. Najpierw jest adres strony, następnie po znaku „ **/** ” jest plik, który zawiera treść strony (zaznaczony na zielono), następnie po znaku zapytania „ **?** ” podawane są zmienne. Na obrazku w czerwonej ramce jest przekazana jedna zmienna o nazwie „**table**” o wartości „**test**”.
+Powyższy rysunek przedstawia jak wygląda adres, w którym przekazano dane. Najpierw jest adres strony, następnie po znaku „ / ” jest plik, który zawiera treść strony (zaznaczony na zielono), następnie po znaku zapytania „ ? ” podawane są zmienne. Na obrazku w czerwonej ramce jest przekazana jedna zmienna o nazwie „table” o wartości „test”.
 <br>
-Zmienne przesłane w linku są odbierane przez stronę (w tym przypadku stronę _remote.php_) za pomocą superglobalnej zmiennej **$_GET** .
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/3bc97061-5d7c-4ede-a914-f3246f5522d1)
-**Fragment kodu php odbierający dane za pomocą $_GET**
+Zmienne przesłane w linku są odbierane przez stronę (w tym przypadku stronę remote.php) za pomocą superglobalnej zmiennej $_GET .
+<br>
+<br>
+<p align="center">
+  <img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/3bc97061-5d7c-4ede-a914-f3246f5522d1" />
+</p>
 
+**<p align="center"> Fragment kodu php odbierający dane za pomocą $_GET </p>**
 <br>
 Powyższy rysunek przedstawia fragment kodu php, który odbiera dane przesłane w linku. Funkcja warunkowa **if** sprawdza czy występuje przekazanie zmiennej. Jeśli występuje, to do zmiennej **table_name** wpisywana jest wartość występująca po „_table_” i znaku równości „ = ”.
 <br>
 W linku do strony można przekazać jednocześnie wiele zmiennych. Oddziela się je wtedy znakiem „ **&** ”.   Wygląda to wtedy w następujący sposób: 
 <br>
-`_**ADRES_STRONY_NA_HOSTINGU/strona.php?imie=NAME&nazwisko=SURNAME**_`
+**<p align="center"> ADRES_STRONY_NA_HOSTINGU/strona.php?imie=NAME&nazwisko=SURNAME </p>**
 <br>
 Odbiór takich danych przez stronę do której są one przekazywane także wygląda bardzo podobnie. Dla powyższego przykładu wyglądał by on tak jak na poniższym obrazku.
 <br>
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/da14ffe7-01f6-427b-a3eb-970874fdef70)
-**Przykładowy fragment kodu php odbierający dane z przytoczonego przykładu**
+<br>
+<p align="center">
+<img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/da14ffe7-01f6-427b-a3eb-970874fdef70" />
+</p>
+
+**<p align="center"> Przykładowy fragment kodu php odbierający dane z przytoczonego przykładu </p>**
 
 <br>
 <br>
@@ -111,13 +122,21 @@ poszczególnymi krotkami w tej tabeli. Im więcej pilotów utworzy użytkownik, 
 tabeli będzie w bazie danych, natomiast im więcej przycisków użytkownik zapisze w danym 
 pilocie, tym więcej rekordów zawierać będzie dana tabela. 
 Poniższe rysunki to widoki strony panelu **phpMyAdmin** z hostingu strony. 
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/4fbce901-c387-4090-9ea8-f2d785f0c006)
-**Struktura tabeli z danymi **
+<br>
+<br>
+<p align="center">
+  <img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/4fbce901-c387-4090-9ea8-f2d785f0c006" />
+</p>
+
+**<p align="center"> Struktura tabeli z danymi </p>**
 
 <br>
+<br>
+<p align="center">
+<img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/ccc5a9b4-488d-4bd1-95d6-11ae312d99b6" />
+</p>
 
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/ccc5a9b4-488d-4bd1-95d6-11ae312d99b6)
-**Klucze tabeli z danymi**
+**<p align="center"> Klucze tabeli z danymi </p>**
 
 <br>
 
@@ -133,14 +152,24 @@ Kluczami są także pola _**button_name**_ oraz **_button_column_** i _**button_
 W bazie danych jest jedna unikalna tabela. Nazwa tej tabeli to **action_table**. Zawiera ona tylko jedną krotkę. Ma ona również inną strukturę. Tabela ta pośredniczy w wymianie danych między podstronami służącymi do interakcji z użytkownikiem, a podstronami przeznaczonymi do komunikacji z ESP.
 Posiada ona tylko jedną krotkę, ponieważ nie potrzeba więcej. Zapisywane jest w niej co ESP i aplikacja internetowa mają robić, oraz dane do przekazania gdy jest taka potrzeba.
 Poniższe rysunki to widoki strony panelu **phpMyAdmin** z hostingu strony.
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/d2ae9de1-e274-4ada-8905-ee4100c61bc9)
-**Struktura specjalnej tabeli action_table**
+<br>
+<br>
+<p align="center">
+  <img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/d2ae9de1-e274-4ada-8905-ee4100c61bc9" />
+</p>
+
+**<p align="center"> Struktura specjalnej tabeli action_table </p>**
 
 <br>
 
 W założeniu tabela ta miała posiadać tylko 1 rekord, więc nie zostały w jej strukturę wpisane żadne klucze. Tabela ta dopuszcza także, aby pola były puste. Jest to wykorzystane, gdy nie są ani nadawane, ani odczytywane sygnały IR (tabela jest w stanie podstawowym). Wówczas jej zawartość wygląda tak jak na poniższym rysunku.
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/ef516cbc-ed11-41c6-b782-879485353a88)
-**Tabela action_table w stanie podstawowym**
+<br>
+<br>
+<p align="center">
+  <img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/ef516cbc-ed11-41c6-b782-879485353a88" />
+</p>
+
+**<p align="center"> Tabela action_table w stanie podstawowym </p>**
 
 <br>
 <br>
@@ -164,33 +193,62 @@ Gdy użytkownik wysyła sygnały IR, to z ESP komunikują się 2 podstrony: **ES
 Strona odpowiedzialna za przesłanie danych do urządzenia po prostu wyświetla te dane z tabeli _**action_table**_. ESP, które cały czas monitoruje stan tej podstrony wykryje, że pojawiły się na niej dane (normalnie nic się na niej nie wyświetla). 
 ESP po wysłaniu sygnału IR wysyła dane do strony odbierającej informacje za pomocą funkcji **POST(data)** z biblioteki _**HTTPClient**_. Gdzie zmienna data jest stringiem (typem tekstowym) zawierającym dane zapisane w taki sam sposób w jaki wysyła się zmienne za pomocą adresu lecz metoda ta nie polega na tym samym co przekazywanie poprzez link, np. nie widać przekazanych zmiennych w pasku przeglądarki – po prostu dane są zapisane w identyczny sposób. Tak wygląda linijka kodu przypisująca wartości do zmiennej data:
 <br>
-`**String data = "snd_resp=Success";**`
+`String data = "snd_resp=Success";`
+<br>
 <br>
 Podstrona **ESP_conn_resp_from_snd_ir_data.php** odbiera dane za pomocą super globalnej zmiennej **$_POST** . Poniżej fragment kodu odbierający potwierdzenie wysłania:
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/975126bd-db25-4a49-976a-ea12fa104d22)
-**Fragment kodu odbierający potwierdzenie wysłania sygnału IR**
 <br>
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/425d93c8-ff0c-442c-9796-dfe82fd65cf9)
-**Zawartość podstrony _ESP_conn_send_ir_codes.php_ gdy użytkownik wysyła dane IR **
+<br>
+<p align="center">
+<img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/975126bd-db25-4a49-976a-ea12fa104d22" />
+</p>
+
+**<p align="center"> Fragment kodu odbierający potwierdzenie wysłania sygnału IR </p>**
+<br>
+<br>
+<p align="center">
+<img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/425d93c8-ff0c-442c-9796-dfe82fd65cf9" />
+</p>
+
+**<p align="center"> Zawartość podstrony _ESP_conn_send_ir_codes.php_ gdy użytkownik wysyła dane IR </p>**
 <br>
 Gdy użytkownik chce odczytać dane IR, to z ESP komunikują się 2 podstrony: **ESP_conn_scan_ir.php** - która odpowiada za przesłanie do urządzenia danych o tym, że urządzenie ma zacząć odczytywać sygnały IR oraz **ESP_conn_post_ir_data.php**. która odbiera zebrane przez urządzenie dane.
 Podstrona przesyłająca dane do urządzenia po prostu wyświetla dane z tabeli _**action_table**_. ESP, które cały czas monitoruje stan tej podstrony wykryje, że uległy one zmianie.
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/d1c1089b-59be-4f02-b15b-a1b611a9287f)
-**Zawartość podstrony _ESP_conn_scan_ir.php_ w stanie podstawowym**
 <br>
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/d9d5331c-fe80-4722-a24b-55b7b9fe8301)
-**Zawartość podstrony _ESP_conn_scan_ir.php_ gdy użytkownik chce odczytać dane IR danego przycisku**
 <br>
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/42bc7775-9392-4132-a670-a6955dd9be2f)
-**Zawartość podstrony _ESP_conn_scan_ir.php_ po odczytaniu danych IR danego przycisku**
+<p align="center">
+<img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/d1c1089b-59be-4f02-b15b-a1b611a9287f" />
+</p>
+
+**<p align="center"> Zawartość podstrony _ESP_conn_scan_ir.php_ w stanie podstawowym </p>**
+<br>
+<br>
+<p align="center">
+<img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/d9d5331c-fe80-4722-a24b-55b7b9fe8301" />
+</p>
+
+**<p align="center"> Zawartość podstrony _ESP_conn_scan_ir.php_ gdy użytkownik chce odczytać dane IR danego przycisku </p>**
+<br>
+<br>
+<p align="center">
+<img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/42bc7775-9392-4132-a670-a6955dd9be2f" />
+</p>
+
+**<p align="center"> Zawartość podstrony _ESP_conn_scan_ir.php_ po odczytaniu danych IR danego przycisku </p>**
 <br>
 ESP po odebraniu sygnału IR wysyła dane za pomocą funkcji POST(data). Tak wygląda linijka kodu przypisująca wartości do zmiennej data:
 <br>
 `String data = "protocol=" + String(ir_protocol) + "&address=" + String(ir_address) + "&command=" + String(ir_command) + "&rep_nob=" + String(ir_rep_nob);`
 <br>
+<br>
 Podstrona **ESP_conn_post_ir_data.php** odbiera dane za pomocą superglobalnej zmiennej **$_POST** . Poniżej fragment kodu odbierający odczytane dane:
-![image](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/aa53c702-f045-4cbf-a132-4e27d8c02752)
-**Fragment kodu odbierający odczytane dane IR**
+<br>
+<br>
+<p align="center">
+<img src="https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/aa53c702-f045-4cbf-a132-4e27d8c02752" />
+</p>
+
+**<p align="center"> Fragment kodu odbierający odczytane dane IR </p>**
 <br>
 
 
@@ -201,12 +259,12 @@ Podstrona **ESP_conn_post_ir_data.php** odbiera dane za pomocą superglobalnej z
 Ten podrozdział skupia się na kodzie źródłowym ESP. Przedstawione zostaną najważniejsze funkcje oraz w jaki sposób działają. 
 Jako środowisko programistyczne wybrano Arduino IDE. Środowisko to wspiera bardzo dużą liczbę bibliotek, jest proste w użytkowaniu oraz świetnie współpracuje z ESP.
 <br>
-Kod źródłowy do mikrokontrolera znajduje się w repozytorium w katalogu _**Kod_ESP32 **_.
+Kod źródłowy do mikrokontrolera znajduje się w repozytorium w katalogu _**Kod_ESP32**_.
 Biblioteki wykorzystane w projekcie to :
-•	IRremote.hpp
-•	Arduino.h
-•	WiFi.h
-•	HTTPClient.h
+* 	IRremote.hpp
+* 	Arduino.h
+* 	WiFi.h
+* 	HTTPClient.h
 Trzy z nich są wbudowane w IDE. Doinstalować należy tylko jedną z nich - bibliotekę _"**IRremote**" by shirriff, z3t0, ArminJo_.
 
 <br>
@@ -214,7 +272,7 @@ Trzy z nich są wbudowane w IDE. Doinstalować należy tylko jedną z nich - bib
 
 ### Implementacja Części IR
 Za odbieranie oraz wysyłanie sygnałów IR odpowiedzialny jest mikrokontroler. 
-Do odczytywania oraz wysyłania kodów IR wykorzystano bibliotekę "_**IRremote**_". Link do github’a tej biblioteki znajduje się w _**README **_w repozytorium. Postawiono na takie rozwiązanie ponieważ biblioteka ta jest ciągle rozwijana, wspiera bardzo dużo standardów kodowania sygnałów IR oraz posiada dobrą dokumentację.
+Do odczytywania oraz wysyłania kodów IR wykorzystano bibliotekę "_**IRremote**_". Link do github’a tej biblioteki znajduje się w _**README**_ w repozytorium. Postawiono na takie rozwiązanie ponieważ biblioteka ta jest ciągle rozwijana, wspiera bardzo dużo standardów kodowania sygnałów IR oraz posiada dobrą dokumentację.
 Część odpowiedzialna za sygnały IR znajduje się w 2 funkcjach. Za nadawanie kodów IR odpowiada funkcja _**send_received_IR_code**_, natomiast za odbieranie kodów IR odpowiada funkcja _**receiveIRCode_ChangeValues**_.
 <br>
 <br>
