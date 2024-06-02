@@ -1,0 +1,62 @@
+# Diagramy
+
+<br>
+
+Diagramy przedstawiające strukturę projektu
+
+<br>
+
+## Schemat Połączeń
+W skład części sprzętowej wchodzą mikrokontroler ESP-32S, moduł nadajnika 
+podczerwieni Iduino ST1087 oraz moduł odbiornika podczerwieni Iduino ST1089.
+<br>
+<img width="934" alt="Strona_1_(2)" src="https://github.com/Daniel11000/Projekt_Dyplomowy_Inzynierski/assets/116223576/781d726a-fcc3-4e4c-816c-133a8d937168">
+<br>
+Jak widać schemat połączeń nie jest skomplikowany. Zastanawiać może jedynie czemu 
+piny TX2 i RX2 są połączone. Odpowiedź na to pytanie znajduje się XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+<br> 
+
+<br>
+
+## Schemat połączeń między modułami projektu
+Koncepcja całego projektu polega na komunikacji pomiędzy aplikacją, a fizycznym 
+urządzeniem. Użytkownik ma do dyspozycji część aplikacji służącą do interakcji z nim. 
+Aplikacja ta łączy się z urządzeniem fizycznym (ESP wraz z modułami dodatkowymi) oraz z 
+bazą danych. Te zależności przedstawia poniższy diagram.
+<br>
+<img width="2149" alt="Strona_2" src="https://github.com/Daniel11000/Projekt_Dyplomowy_Inzynierski/assets/116223576/168d3d5e-7cba-4a71-9be9-a2c5031224c9">
+
+<br>
+
+<br>
+
+## Struktura Aplikacji internetowej
+Poniższy diagram przedstawia strukturę całej aplikacji internetowej. Widać na nim relacje 
+pomiędzy poszczególnymi podstronami. Strzałki pokazują z której podstrony można przejść 
+do której (do strony głównej – index.php można przejść będąc na każdej podstronie 
+przeznaczonej dla użytkownika, lecz w celu poprawy czytelności na diagramie nie ma 
+strzałek skierowanych w stronę strony głównej wychodzących od każdego niebieskiego 
+prostokąta). Przerywana strzałka idąca od get_data_from_Device.php do remote_edt.php
+oznacza, że użytkownik zostanie przekierowany automatycznie.
+Na diagramie można zobaczyć różne figury oraz różne kolory. Niebieskie prostokąty 
+oznaczają podstrony dostępne dla użytkownika. Pomarańczowe prostokąty oznaczają 
+podstrony służące do komunikacji z ESP. Jasno niebieskie kółka oznaczają tabelę 
+action_table z bazy danych (która pełni rolę pośrednika pomiędzy podstronami dla 
+użytkownika, a podstronami dla ESP). 
+17
+W lewym górnym rogu diagramu można zauważyć connect.php oraz connectPDO.php. Są 
+to pliki zawierające zmienne z adresem hosta, nazwą użytkownika bazy danych, hasłem do 
+bazy danych oraz nazwą bazy danych. Dane te są „wyjęte” do osobnych plików, aby podczas 
+zmiany np. hostingu nie trzeba było edytować wszystkich 10 podstron, tylko te 2 pliki, do 
+których tamte podstrony się odwołują.
+<br>
+<img width="1668" alt="Strona_3" src="https://github.com/Daniel11000/Projekt_Dyplomowy_Inzynierski/assets/116223576/d585458b-5bd5-46d1-84d0-5195988104e6">
+<br>
+
+
+
+
+
+
+
