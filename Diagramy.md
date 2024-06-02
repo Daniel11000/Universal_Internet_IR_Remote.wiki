@@ -13,7 +13,15 @@ podczerwieni Iduino ST1087 oraz moduł odbiornika podczerwieni Iduino ST1089.
 <img width="934" alt="Strona_1_(2)" src="https://github.com/Daniel11000/Projekt_Dyplomowy_Inzynierski/assets/116223576/781d726a-fcc3-4e4c-816c-133a8d937168">
 <br>
 Jak widać schemat połączeń nie jest skomplikowany. Zastanawiać może jedynie czemu 
-piny TX2 i RX2 są połączone. Odpowiedź na to pytanie znajduje się XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+piny TX2 i RX2 są połączone. 
+<br>
+Jest tak dlatego, że funkcja odbierająca sygnały IR korzysta z wbudowanych metod biblioteki _IRremote_ takich jak _decode_, które dekoduje 
+otrzymany sygnał IR. Następnie dane te wypisywane są na port szeregowy - Serial. Niestety 
+biblioteka ta nie przewiduje możliwości wpisania zdekodowanych danych do zmiennej. 
+Dlatego dane te są przesyłane na drugi port szeregowy - Serial2 (port TX2), oraz od razu 
+odczytywane z niego  (z portu RX2), dlatego TX2 jest połączony z RX2 (co było widoczne 
+wyżej na schemacie połączeń). Dane odczytane z Serial2 są zapisywane do zmiennych 
+podanych w argumentach funkcji.
 
 <br> 
 
