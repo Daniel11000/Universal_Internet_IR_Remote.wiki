@@ -71,7 +71,6 @@ których tamte podstrony się odwołują.
 
 ## Diagram przedstawiający sekwencje w ESP
 Poniższy diagram przedstawia sekwencje kroków, które są wykonywane przez ESP.
-<br>
 ![ESP_Action_Diagram_whiteBG](https://github.com/Daniel11000/Universal_Internet_IR_Remote/assets/116223576/96008a15-2493-4560-a55e-b76fd6b898b8)
 <br>
 <br>
